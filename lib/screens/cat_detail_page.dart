@@ -2,6 +2,7 @@ import 'package:cat_shelter/models/introduction_request.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:cat_shelter/models/cat.dart';
 import 'package:cat_shelter/utils/age_formatter.dart';
+import 'package:cat_shelter/utils/introduction_validators.dart';
 
 class CatDetailPage extends StatefulWidget {
   final Cat cat;
@@ -19,30 +20,6 @@ class _CatDetailPage extends State<CatDetailPage> {
 
   final nameFocusNode = FocusNode();
   final emailFocusNode = FocusNode();
-
-  String? validateName(String? value) {
-    final name = value?.trim() ?? '';
-
-    if (name.isEmpty || name.length < 2) {
-      return 'Некорректное имя';
-    }
-
-    return null;
-  }
-
-  String? validateEmail(String? value) {
-    final email = value?.trim() ?? '';
-    final splitEmail = email.split('@');
-
-    if (email.isEmpty ||
-        splitEmail.length != 2 ||
-        splitEmail[0].isEmpty ||
-        splitEmail[1].isEmpty) {
-      return 'Некорректный email';
-    }
-
-    return null;
-  }
 
   void confirmIntroduction() {
     final isValid = formKey.currentState!.validate();
@@ -128,9 +105,7 @@ class _CatDetailPage extends State<CatDetailPage> {
                           hintText: 'Как к вам обращаться?',
                           border: const OutlineInputBorder(),
                         ),
-                        validator: (value) {
-                          return validateName(value);
-                        },
+                        validator: validateName,
                         onFieldSubmitted: (_) {
                           emailFocusNode.requestFocus();
                         },
@@ -145,9 +120,7 @@ class _CatDetailPage extends State<CatDetailPage> {
                           hintText: 'example@mail.com',
                           border: const OutlineInputBorder(),
                         ),
-                        validator: (value) {
-                          return validateEmail(value);
-                        },
+                        validator: validateEmail,
                         onFieldSubmitted: (_) {
                           confirmIntroduction();
                         },
