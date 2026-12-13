@@ -1,7 +1,7 @@
 import 'package:cat_shelter/models/introduction_request.dart';
 import 'package:cat_shelter/screens/cat_detail_page.dart';
 import 'package:cat_shelter/widgets/empty_favorites.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'package:cat_shelter/widgets/cat_list.dart';
 import 'package:cat_shelter/data/mock_cats.dart';

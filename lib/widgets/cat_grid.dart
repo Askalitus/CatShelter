@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'package:cat_shelter/widgets/cat_card.dart';
 import 'package:cat_shelter/models/cat.dart';
