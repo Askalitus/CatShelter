@@ -14,6 +14,7 @@ void main() {
     await tester.pump();
 
     expect(find.text('Некорректное имя'), findsOneWidget);
+    expect(find.text('Некорректный email'), findsOneWidget);
   });
 
   testWidgets('correctly validates name and email', (tester) async {
